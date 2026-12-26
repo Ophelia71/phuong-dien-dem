@@ -1,4 +1,4 @@
-import { CARDS_DATA } from "../data/cards.data.js?v=10";
+import { CARDS_DATA } from "../data/cards.data.js?v=9";
 
 // Trả về lá bài khớp ?id= (chấp nhận "1" hoặc "01"), hoặc null nếu thiếu/sai.
 export function getCardFromUrl(search = window.location.search) {

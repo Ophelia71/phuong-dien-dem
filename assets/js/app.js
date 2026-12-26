@@ -1,4 +1,4 @@
-import { getCardFromUrl } from "./core/router.js?v=10";
+import { getCardFromUrl } from "./core/router.js?v=9";
 
 const $ = (id) => document.getElementById(id);
 const card = getCardFromUrl();
@@ -15,7 +15,10 @@ if (!card) {
   document.title = `${card.code} · ${card.title} • Phường Diên Đêm`;
 
   $("card-title").textContent = `${card.code} · ${card.title}`;
-  showPages(card.pages, `Lá bài ${card.title}: ${card.story}`);
+  setFace($("img-ui"), card.uiImage, `Lá bài ${card.title}: ${card.story}`);
+  // Lớp tranh: thiếu ảnh thì chỉ ẩn lớp này, UI vẫn hiện.
+  $("img-art").addEventListener("error", (e) => (e.target.hidden = true), { once: true });
+  $("img-art").src = card.artImage;
   document.querySelectorAll(".face-fallback-title").forEach((el) => (el.textContent = card.title));
 
   document.querySelector(".page-shell").hidden = true;
@@ -26,16 +29,9 @@ if (!card) {
   addEventListener("scroll", () => hint.classList.toggle("is-hidden", scrollY > 40), { passive: true });
 }
 
-// Mỗi trang PDF là 1 ảnh, xếp dọc. Trang đầu chưa có ảnh thì hiện khung dự phòng; trang sau thiếu thì bỏ qua.
-function showPages(urls, description) {
-  const face = document.querySelector(".card-face");
-  urls.forEach((src, i) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.alt = i === 0 ? description : `Trang ${i + 1} lá bài`;
-    if (i === 0) img.fetchPriority = "high";
-    img.addEventListener("error", () => (i === 0 ? face.classList.add("is-missing") : img.remove()), { once: true });
-    img.src = src;
-    $("card-pages").append(img);
-  });
+// Ảnh chưa có thì hiện khung dự phòng theo theme, thay vì icon ảnh vỡ.
+function setFace(imgEl, src, alt) {
+  imgEl.alt = alt;
+  imgEl.addEventListener("error", () => imgEl.closest(".card-face").classList.add("is-missing"), { once: true });
+  imgEl.src = src;
 }
