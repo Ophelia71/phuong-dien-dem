@@ -35,7 +35,7 @@ body {
   display: none !important;
 }
 
-/* Góc họa tiết (thay bằng ảnh trong assets/images/ornaments/ nếu muốn) */
+/* Góc họa tiết của trang lời nhắc */
 .corner {
   position: absolute;
   top: calc(var(--safe-top) + 10px);

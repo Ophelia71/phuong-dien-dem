@@ -11,7 +11,6 @@ if (!card) {
   const root = document.documentElement.style;
   root.setProperty("--accent-color", card.themeColor);
   root.setProperty("--bg-bottom", card.bgGradientEnd);
-  document.querySelector('meta[name="theme-color"]').content = "#070b1e";
   document.title = `${card.code} · ${card.title} • Phường Diên Đêm`;
 
   $("card-title").textContent = `${card.code} · ${card.title}`;
