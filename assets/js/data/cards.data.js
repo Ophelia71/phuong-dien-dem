@@ -3,7 +3,9 @@
 // themeColor = màu viền/ánh sáng (--accent-color), bgGradientEnd = màu nền dưới (--bg-bottom).
 // story chỉ dùng làm mô tả (alt) cho mặt sau, nội dung hiển thị nằm trong ảnh mặt sau.
 
-const img = (id, side) => `./assets/images/cards/${id}-${side}.webp`;
+// Tăng IMG_VERSION mỗi khi thay ảnh để điện thoại không dùng ảnh cũ trong bộ nhớ đệm.
+const IMG_VERSION = 5;
+const img = (id, side) => `./assets/images/cards/${id}-${side}.webp?v=${IMG_VERSION}`;
 
 export const CARDS_DATA = [
   {

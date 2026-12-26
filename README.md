@@ -7,6 +7,7 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
 
 1. **Ảnh**: bỏ vào `assets/images/cards/`, đặt tên `01-front.webp`, `01-back.webp` … `12-back.webp`.
    Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
+   Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` (5 → 6…) để điện thoại tải ảnh mới.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`, đường dẫn ảnh).
 
 Ảnh hiển thị tràn chiều ngang, mặt trước ở trên, cuộn xuống là mặt sau; chiều cao ảnh tùy ý.
