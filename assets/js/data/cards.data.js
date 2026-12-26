@@ -5,7 +5,7 @@
 // story chỉ dùng làm mô tả cho trình đọc màn hình, nội dung hiển thị nằm sẵn trong ảnh.
 
 // Tăng IMG_VERSION mỗi khi thay ảnh để điện thoại không dùng ảnh cũ trong bộ nhớ đệm.
-const IMG_VERSION = 9;
+const IMG_VERSION = 11;
 const img = (id, layer) => `./assets/images/cards/${id}-${layer}.webp?v=${IMG_VERSION}`;
 
 export const CARDS_DATA = [
@@ -73,9 +73,39 @@ Một đêm nọ, ông kể về một hồn ma bị lãng quên từ lâu, rồ
     artImage: img("06", "art"),
     story: `Dưới gốc đa đầu làng, người dân thường truyền nhau câu chuyện về một bóng ma cứ tìm cách gọi người đi ngang qua vào những đêm khuya. Một người trong làng bắt đầu nghe thấy tiếng gọi quen thuộc và nhiều lần muốn tìm đến gốc đa để xem ai đang chờ mình. Người thân nhận thấy sự bất thường nên luôn tìm cách ngăn cản. Đến một đêm, tiếng gọi không còn hướng đến người ấy mà chuyển sang một người khác trong làng. Mọi người nhận ra bóng ma đang tìm một người kế tiếp để tiếp tục vòng ám ảnh. Thay vì để từng người tự đối mặt với lời gọi, dân làng cùng nhau tìm hiểu câu chuyện cũ và quyết tâm không để bất kỳ ai bị dẫn dụ thêm lần nữa.`
   },
-  // Lá 07–12: dữ liệu tạm. Khi có nội dung thật, viết từng lá như lá 01–06 ở trên.
-  ...Array.from({ length: 6 }, (_, idx) => {
-    const id = String(idx + 7).padStart(2, "0");
+  {
+    id: "07",
+    code: "NO. 07",
+    title: "QUỶ NHẬP TRÀNG",
+    themeColor: "#14b8a6",
+    bgGradientEnd: "#06302c",
+    uiImage: img("07", "ui"),
+    artImage: img("07", "art"),
+    story: `Sau một buổi tang lễ, người làng tập trung tại sân đình để thu dọn những vật dụng còn lại. Bất ngờ, người giữ trống đã qua đời từ trước bỗng xuất hiện giữa sân đình, khiến mọi người hoảng sợ. Người ấy không gây náo loạn mà chỉ liên tục tìm kiếm một món đồ cũ từng thuộc về mình. Những người có mặt cố ngăn cản nhưng không ai hiểu ông đang muốn điều gì. Khi món đồ được tìm thấy, bên trong có một lời trăng trối mà trước đây chưa từng được công bố. Người làng lúc này mới hiểu vì sao người đã khuất lại trở về, và bí mật ấy đã khiến cả gia đình day dứt suốt nhiều năm.`
+  },
+  {
+    id: "08",
+    code: "NO. 08",
+    title: "MÈO",
+    themeColor: "#8b5cf6",
+    bgGradientEnd: "#2a0b4d",
+    uiImage: img("08", "ui"),
+    artImage: img("08", "art"),
+    story: `Trong đêm canh tang tại một ngôi nhà cổ, người trong gia đình liên tục nhìn thấy hai đốm mắt đỏ trên xà nhà. Cho rằng đó chỉ là bóng tối và ánh đèn, một người bất chấp lời kiêng kỵ, trèo lên kiểm tra nơi phát ra ánh nhìn. Từ đêm ấy, những dấu hiệu kỳ lạ liên tục xuất hiện: đồ vật tự dịch chuyển, tiếng động vang lên trên mái và hai đốm mắt đỏ luôn trở lại đúng vị trí cũ. Cuối cùng, người trong nhà phát hiện trên xà có một con linh miêu đang ẩn mình. Dù mọi dấu vết xung quanh đã biến mất, đôi mắt đỏ vẫn nhìn xuống bàn tang, như thể nó đang canh giữ một điều gì đó chưa được hé lộ.`
+  },
+  {
+    id: "09",
+    code: "NO. 09",
+    title: "THẦN TRÙNG",
+    themeColor: "#a855f7",
+    bgGradientEnd: "#2a0b4d",
+    uiImage: img("09", "ui"),
+    artImage: img("09", "art"),
+    story: `Trong một dòng họ, ba đám tang liên tiếp xảy ra khiến con cháu vô cùng lo lắng. Tại từ đường, người giữ sổ tang phát hiện một cái tên lạ xuất hiện ở vị trí thứ tư, dù chưa có thêm người nào trong họ qua đời. Cho rằng đó là sự nhầm lẫn, ông xóa cái tên ấy đi. Nhưng sáng hôm sau, cái tên lại hiện lên rõ ràng hơn, kèm theo một dấu mực lạ không thể tẩy sạch. Khi đối chiếu với gia phả cũ, con cháu phát hiện cái tên ấy thuộc về một người từng bị dòng họ cố tình xóa khỏi lịch sử. Từ đó, họ nhận ra những chuyện bất thường có liên quan đến món nợ chưa được giải quyết của tổ tiên.`
+  },
+  // Lá 10–12: dữ liệu tạm. Khi có nội dung thật, viết từng lá như lá 01–09 ở trên.
+  ...Array.from({ length: 3 }, (_, idx) => {
+    const id = String(idx + 10).padStart(2, "0");
     return {
       id,
       code: `NO. ${id}`,
