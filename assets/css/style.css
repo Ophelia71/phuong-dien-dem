@@ -1,5 +1,10 @@
 html {
   background: var(--bg-top);
+  overscroll-behavior: none; /* tắt hiệu ứng nảy (rubber-band) để lộ nền trống khi kéo quá đầu/cuối */
+}
+
+body {
+  overscroll-behavior: none;
 }
 
 body {
@@ -48,7 +53,7 @@ body {
   width: 100%;
   max-width: 560px; /* tablet/desktop: không kéo giãn quá to */
   margin: 0 auto;
-  padding: var(--safe-top) 0 var(--safe-bottom);
+  /* Không chừa safe-area: ảnh chạm sát mép trên/dưới, phần dưới thanh Home chỉ là nền giấy trang trí. */
   box-shadow: 0 0 60px color-mix(in srgb, var(--accent-color) 30%, transparent);
 }
 
