@@ -90,8 +90,7 @@ body {
   position: absolute;
   inset: 0;
   background: var(--thumb) top / 100% auto no-repeat;
-  filter: blur(6px);
-  transform: scale(1.03); /* giấu viền mờ ở mép */
+  filter: blur(6px); /* không phóng to: bản mờ phải trùng khít vị trí ảnh nét, kẻo khi thay ảnh sẽ nhích */
 }
 .face-fallback-brand {
   font-size: clamp(0.7rem, 2.8vw, 0.85rem);
