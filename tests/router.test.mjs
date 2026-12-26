@@ -18,5 +18,8 @@ test("mã thiếu hoặc sai trả về null (trang hiện lời nhắc)", () =>
 
 test("dữ liệu đủ 12 lá, mã 01–12 không trùng, lá nào cũng có ảnh", () => {
   assert.deepEqual(CARDS_DATA.map((c) => c.id), Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")));
-  for (const c of CARDS_DATA) assert.ok(c.image.endsWith(`${c.id}.webp`), c.id);
+  for (const c of CARDS_DATA) {
+    assert.ok(c.image.endsWith(`${c.id}.webp`), c.id);
+    assert.ok(c.thumb?.startsWith("data:image/webp;base64,"), `${c.id} thiếu ảnh thu nhỏ (chạy lại tools/pdf2webp.py)`);
+  }
 });

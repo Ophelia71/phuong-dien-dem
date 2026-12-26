@@ -3,6 +3,8 @@
 // themeColor = màu viền/ánh sáng (--accent-color), bgGradientEnd = màu nền dưới (--bg-bottom).
 // story chỉ dùng làm mô tả cho trình đọc màn hình, nội dung hiển thị nằm sẵn trong ảnh.
 
+import { THUMBS } from "./thumbs.js";
+
 // Không cần số phiên bản: vercel.json buộc trình duyệt hỏi lại file mới mỗi lần mở.
 const img = (id) => `./assets/images/cards/${id}.webp`;
 
@@ -115,4 +117,4 @@ export const CARDS_DATA = [
     image: img("12"),
     story: `Trong một ngôi nhà cũ, cứ đến đêm khuya lại có một người lạ xuất hiện trước cửa xin một bát cơm. Gia chủ thương tình mang cơm ra cho ăn, nhưng chiếc bát vừa cạn lại tự đầy lên như chưa từng được động đến. Người trong nhà bắt đầu lo sợ và tìm cách tránh mặt vị khách bí ẩn. Chỉ có một người già nhận ra đó là bóng dáng của một người thân đã khuất, người khi còn sống từng chịu cảnh đói khát và không được ai nhớ đến. Đêm nọ, người già quyết định gọi đúng tên người ấy. Ngay lập tức, bóng người hiện ra bên hiên nhà, lặng lẽ đón nhận bát cơm được đặt xuống. Từ đó, gia đình hiểu rằng có những người khuất dù đã rời xa vẫn mong được nhớ đến và được thờ cúng.`
   }
-];
+].map((card) => ({ ...card, thumb: THUMBS[card.id] })); // thumb: bản thu nhỏ hiện ngay khi đang tải ảnh

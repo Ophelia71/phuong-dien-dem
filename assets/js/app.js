@@ -14,6 +14,7 @@ if (!card) {
   document.title = `${card.code} · ${card.title} • Phường Diên Đêm`;
 
   $("card-title").textContent = `${card.code} · ${card.title}`;
+  if (card.thumb) document.querySelector(".card-face").style.setProperty("--thumb", `url(${card.thumb})`);
   setFace($("card-img"), card.image, `Lá bài ${card.title}: ${card.story}`);
   document.querySelectorAll(".face-fallback-title").forEach((el) => (el.textContent = card.title));
 
@@ -25,7 +26,7 @@ if (!card) {
   addEventListener("scroll", () => hint.classList.toggle("is-hidden", scrollY > 40), { passive: true });
 }
 
-// Trong lúc tải hiện khung chờ (is-loading); ảnh lỗi thì giữ khung dự phòng thay vì icon ảnh vỡ.
+// Trong lúc tải hiện bản thu nhỏ mờ (is-loading); ảnh lỗi thì hiện khung dự phòng thay vì icon ảnh vỡ.
 function setFace(imgEl, src, alt) {
   const face = imgEl.closest(".card-face");
   imgEl.alt = alt;

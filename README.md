@@ -15,6 +15,8 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
    ```
 
    Script tạo `assets/images/cards/01.webp` … `12.webp` (rộng 1340 px, đủ nét cho màn 3x).
+   Script cũng tạo lại `assets/js/data/thumbs.js` (bản thu nhỏ ~1,5 KB mỗi lá, hiện mờ ngay khi mở trang
+   trong lúc ảnh nét đang tải). Đừng sửa file này bằng tay.
    Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`).
 
@@ -60,6 +62,7 @@ assets/css/style.css           bố cục, responsive
 assets/js/app.js               đổ dữ liệu 1 lá
 assets/js/core/router.js       đọc và kiểm tra ?id=
 assets/js/data/cards.data.js   dữ liệu 12 lá bài
+assets/js/data/thumbs.js       ảnh thu nhỏ nhúng sẵn (tự sinh)
 assets/images/cards/           ảnh webp từng lá (01.webp … 12.webp)
 tools/pdf2webp.py              chuyển PDF bộ bài sang webp
 tests/router.test.mjs          test đọc mã ?id= và dữ liệu 12 lá
