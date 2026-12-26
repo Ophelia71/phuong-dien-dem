@@ -1,6 +1,6 @@
 :root {
   /* Nền trên cố định; --accent-color & --bg-bottom được app.js ghi đè theo từng lá bài */
-  --bg-top: #070b1e;
+  --bg-top: #000527; /* = mép trên ảnh lá bài và theme-color */
   --bg-bottom: #1f0b33;
   --accent-color: #a855f7;
   --text-main: #f4efe6;
