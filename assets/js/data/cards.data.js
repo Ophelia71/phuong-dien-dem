@@ -4,7 +4,7 @@
 // story chỉ dùng làm mô tả cho trình đọc màn hình, nội dung hiển thị nằm sẵn trong ảnh.
 
 // Tăng IMG_VERSION mỗi khi thay ảnh để điện thoại không dùng ảnh cũ trong bộ nhớ đệm.
-const IMG_VERSION = 12;
+const IMG_VERSION = 13;
 const img = (id) => `./assets/images/cards/${id}.webp?v=${IMG_VERSION}`;
 
 export const CARDS_DATA = [
@@ -87,7 +87,7 @@ export const CARDS_DATA = [
     themeColor: "#14b8a6",
     bgGradientEnd: "#06302c",
     image: img("09"),
-    story: `Dưới gốc đa đầu làng, người dân thường truyền nhau câu chuyện về một bóng ma cứ tìm cách gọi người đi ngang qua vào những đêm khuya. Một người trong làng bắt đầu nghe thấy tiếng gọi quen thuộc và nhiều lần muốn tìm đến gốc đa để xem ai đang chờ mình. Người thân nhận thấy sự bất thường nên luôn tìm cách ngăn cản. Đến một đêm, tiếng gọi không còn hướng đến người ấy mà chuyển sang một người khác trong làng. Mọi người nhận ra bóng ma đang tìm một người kế tiếp để tiếp tục vòng ám ảnh. Thay vì để từng người tự đối mặt với lời gọi, dân làng cùng nhau tìm hiểu câu chuyện cũ và quyết tâm không để bất kỳ ai bị dẫn dụ thêm lần nữa.`
+    story: `Sau một buổi tang lễ, người làng tập trung tại sân đình để thu dọn những vật dụng còn lại. Bất ngờ, người giữ trống đã qua đời từ trước bỗng xuất hiện giữa sân đình, khiến mọi người hoảng sợ. Người ấy không gây náo loạn mà chỉ liên tục tìm kiếm một món đồ cũ từng thuộc về mình. Những người có mặt cố ngăn cản nhưng không ai hiểu ông đang muốn điều gì. Khi món đồ được tìm thấy, bên trong có một lời trăng trối mà trước đây chưa từng được công bố. Người làng lúc này mới hiểu vì sao người đã khuất lại trở về, và bí mật ấy đã khiến cả gia đình day dứt suốt nhiều năm.`
   },
   {
     id: "10",

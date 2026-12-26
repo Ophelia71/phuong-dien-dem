@@ -1,4 +1,4 @@
-import { getCardFromUrl } from "./core/router.js?v=13";
+import { getCardFromUrl } from "./core/router.js?v=14";
 
 const $ = (id) => document.getElementById(id);
 const card = getCardFromUrl();
