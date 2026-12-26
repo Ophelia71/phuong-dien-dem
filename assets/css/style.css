@@ -68,14 +68,6 @@ body {
   -webkit-user-drag: none;
 }
 
-/* Tranh (cùng kích thước với UI, nền trong suốt) chồng khít lên UI */
-.card-face .card-art {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  pointer-events: none;
-}
-
 /* Khung dự phòng khi chưa có ảnh */
 .face-fallback {
   display: none;

@@ -5,16 +5,17 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
 
 ## Sửa nội dung (chỉ cần 2 chỗ)
 
-1. **Ảnh**: thiết kế lưu từ Illustrator dạng PDF 2 trang cùng khổ (trang 1 = UI, trang 2 = tranh nền trong suốt;
-   khi Save As chỉ chọn 2 artboard của lá bài), rồi chuyển sang webp, không cắt, không sửa:
+1. **Ảnh**: bộ bài lưu từ Illustrator thành 1 file PDF, mỗi trang 1 lá theo thứ tự (trang 1 = lá 01 …),
+   rồi chuyển mỗi trang thành 1 ảnh webp, giữ nguyên trang, không cắt, không sửa:
 
    ```bash
    pip install pymupdf pillow
-   python tools/pdf2webp.py "D:/TC WEB2.pdf" 01
+   python tools/pdf2webp.py "D:/TC WEB.pdf"        # cả bộ
+   python tools/pdf2webp.py "D:/TC WEB.pdf" 07     # chỉ làm lại lá 07
    ```
 
-   Script tạo `assets/images/cards/NN-ui.webp` và `NN-art.webp` (rộng 1340 px, đủ nét cho màn 3x);
-   web tự đặt tranh chồng khít lên chỗ trống của UI. Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
+   Script tạo `assets/images/cards/01.webp` … `12.webp` (rộng 1340 px, đủ nét cho màn 3x).
+   Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
    Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` để điện thoại tải bản mới.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`).
 
@@ -54,6 +55,6 @@ assets/css/style.css           bố cục, responsive
 assets/js/app.js               đổ dữ liệu 1 lá
 assets/js/core/router.js       đọc và kiểm tra ?id=
 assets/js/data/cards.data.js   dữ liệu 12 lá bài
-assets/images/cards/           ảnh webp từng lá (UI + tranh)
-tools/pdf2webp.py              chuyển PDF thiết kế sang webp
+assets/images/cards/           ảnh webp từng lá (01.webp … 12.webp)
+tools/pdf2webp.py              chuyển PDF bộ bài sang webp
 ```
