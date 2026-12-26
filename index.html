@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b1e" />
+  <title>Phường Diên Đêm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/reset.css" />
+  <link rel="stylesheet" href="./assets/css/variables.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="corner corner--left" aria-hidden="true"></div>
+    <div class="corner corner--right" aria-hidden="true"></div>
+
+    <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ) -->
+    <main id="card-view" class="card-view" hidden>
+      <header class="card-header">
+        <span id="card-code" class="card-code"></span>
+        <h1 id="card-title" class="card-title"></h1>
+      </header>
+
+      <div class="card-stage">
+        <div id="flip-card" class="flip-card">
+          <div class="flip-card-inner">
+            <div class="card-face card-face--front">
+              <img id="img-front" decoding="async" />
+              <div class="face-fallback" aria-hidden="true">
+                <span class="face-fallback-brand">Phường Diên Đêm</span>
+                <span class="face-fallback-title"></span>
+              </div>
+            </div>
+            <div class="card-face card-face--back">
+              <img id="img-back" decoding="async" />
+              <div class="face-fallback" aria-hidden="true">
+                <span class="face-fallback-brand">Truyền thuyết</span>
+                <span class="face-fallback-title"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="flip-btn" class="flip-btn" type="button" aria-pressed="false">
+        <span aria-hidden="true">⟲</span>
+        <span class="flip-btn-label">Lật xem truyền thuyết</span>
+      </button>
+    </main>
+
+    <!-- Thông báo khi thiếu hoặc sai ?id= -->
+    <main id="notice" class="notice" hidden>
+      <p class="notice-brand">Phường Diên Đêm</p>
+      <div class="notice-sigil" aria-hidden="true">✦</div>
+      <h1 class="notice-title">Chạm để mở tác phẩm</h1>
+      <p class="notice-text">Hãy chạm điện thoại vào một lá bài NFC của bộ <strong>Phường Diên Đêm</strong> để mở câu chuyện của lá bài đó.</p>
+    </main>
+  </div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+:root {
+  /* Nền trên cố định; --accent-color & --bg-bottom được app.js ghi đè theo từng lá bài */
+  --bg-top: #070b1e;
+  --bg-bottom: #1f0b33;
+  --accent-color: #a855f7;
+  --text-main: #f4efe6;
+  --text-muted: #c8c2b8;
+  --text-gold: #f6e7c1;
+  --font-display: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Tỷ lệ ảnh lá bài (rộng / cao) = kích thước ảnh webp. Đổi CẢ HAI dòng nếu ảnh khác cỡ. */
+  --card-aspect: 1115 / 2225;
+  --card-ratio: 0.501;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gap: clamp(10px, 2.2dvh, 22px);
+  --flip-duration: 0.8s;
+}
