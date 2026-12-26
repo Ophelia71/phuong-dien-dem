@@ -26,10 +26,18 @@ Rồi mở `http://localhost:5500/?id=01`.
 
 ## Deploy
 
-- **GitHub Pages**: đẩy thư mục lên repo → Settings → Pages → Deploy from branch (root).
-- **Vercel**: Import repo, Framework = Other, không cần build command.
+Trang chạy trên **Vercel**: https://phuong-dien-dem.vercel.app/?id=01
 
-Ghi link `https://<tên-miền>/?id=NN` vào chip NFC tương ứng (dạng bản ghi URI/URL).
+Đưa bản mới lên (sau khi đã `npx vercel login` một lần):
+
+```bash
+npx vercel deploy --prod
+```
+
+`vercel.json` đặt `Cache-Control: max-age=0, must-revalidate` cho mọi file: trình duyệt luôn hỏi lại bản mới,
+nên sửa xong tải lại trang là thấy ngay.
+
+Ghi link `https://phuong-dien-dem.vercel.app/?id=NN` vào chip NFC tương ứng (dạng bản ghi URI/URL).
 
 ## Cấu trúc
 
