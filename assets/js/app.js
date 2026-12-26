@@ -1,4 +1,4 @@
-import { getCardFromUrl } from "./core/router.js?v=14";
+import { getCardFromUrl } from "./core/router.js";
 
 const $ = (id) => document.getElementById(id);
 const card = getCardFromUrl();
@@ -25,9 +25,11 @@ if (!card) {
   addEventListener("scroll", () => hint.classList.toggle("is-hidden", scrollY > 40), { passive: true });
 }
 
-// Ảnh chưa có thì hiện khung dự phòng theo theme, thay vì icon ảnh vỡ.
+// Trong lúc tải hiện khung chờ (is-loading); ảnh lỗi thì giữ khung dự phòng thay vì icon ảnh vỡ.
 function setFace(imgEl, src, alt) {
+  const face = imgEl.closest(".card-face");
   imgEl.alt = alt;
-  imgEl.addEventListener("error", () => imgEl.closest(".card-face").classList.add("is-missing"), { once: true });
+  imgEl.addEventListener("load", () => face.classList.remove("is-loading"), { once: true });
+  imgEl.addEventListener("error", () => face.classList.replace("is-loading", "is-missing"), { once: true });
   imgEl.src = src;
 }

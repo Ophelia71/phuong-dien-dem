@@ -5,16 +5,12 @@ html {
 
 body {
   overscroll-behavior: none;
-}
-
-body {
   min-height: 100vh; /* trình duyệt cũ không có dvh */
   min-height: 100dvh;
   color: var(--text-main);
   font-family: var(--font-display);
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-top) 35%, var(--bg-bottom) 100%);
   background-attachment: fixed;
-  transition: background-color 0.4s ease;
 }
 
 .page-shell {
@@ -85,6 +81,17 @@ body {
 }
 .card-face.is-missing img { display: none !important; }
 .card-face.is-missing .face-fallback { display: flex; }
+/* Đang tải: khung nằm đè lên chỗ đã giữ sẵn cho ảnh */
+.card-face.is-loading .face-fallback {
+  display: flex;
+  position: absolute;
+  inset: 0 0 auto;
+}
+.card-face.is-loading .face-fallback::after {
+  content: "Đang mở lá bài…";
+  font-size: clamp(0.75rem, 3vw, 0.85rem);
+  color: var(--text-muted);
+}
 .face-fallback-brand {
   font-size: clamp(0.7rem, 2.8vw, 0.85rem);
   letter-spacing: 0.2em;

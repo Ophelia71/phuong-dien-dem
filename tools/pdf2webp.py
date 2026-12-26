@@ -14,7 +14,7 @@ import fitz  # PyMuPDF
 from PIL import Image
 
 WIDTH = 1340
-QUALITY = 88
+QUALITY = 80  # ~620 KB mỗi lá; 88 nặng hơn ~35% mà trên điện thoại khó thấy khác
 OUT = Path(__file__).resolve().parent.parent / "assets" / "images" / "cards"
 
 

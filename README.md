@@ -16,7 +16,6 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
 
    Script tạo `assets/images/cards/01.webp` … `12.webp` (rộng 1340 px, đủ nét cho màn 3x).
    Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
-   Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` để điện thoại tải bản mới.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`).
 
 Web dùng webp thay vì PDF: mỗi lá khoảng 1 MB thay vì 5–17 MB (đo cùng một mạng: lá 06 tải 5,5 giây thay vì 16 giây).
@@ -30,6 +29,12 @@ npx serve -l 5500 .
 ```
 
 Rồi mở `http://localhost:5500/?id=01`.
+
+Kiểm tra phần đọc mã `?id=` và dữ liệu 12 lá (cần Node, không cài thêm gì):
+
+```bash
+node --test tests/router.test.mjs
+```
 
 ## Deploy
 
@@ -57,4 +62,5 @@ assets/js/core/router.js       đọc và kiểm tra ?id=
 assets/js/data/cards.data.js   dữ liệu 12 lá bài
 assets/images/cards/           ảnh webp từng lá (01.webp … 12.webp)
 tools/pdf2webp.py              chuyển PDF bộ bài sang webp
+tests/router.test.mjs          test đọc mã ?id= và dữ liệu 12 lá
 ```

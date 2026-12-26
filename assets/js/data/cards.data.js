@@ -3,9 +3,8 @@
 // themeColor = màu viền/ánh sáng (--accent-color), bgGradientEnd = màu nền dưới (--bg-bottom).
 // story chỉ dùng làm mô tả cho trình đọc màn hình, nội dung hiển thị nằm sẵn trong ảnh.
 
-// Tăng IMG_VERSION mỗi khi thay ảnh để điện thoại không dùng ảnh cũ trong bộ nhớ đệm.
-const IMG_VERSION = 13;
-const img = (id) => `./assets/images/cards/${id}.webp?v=${IMG_VERSION}`;
+// Không cần số phiên bản: vercel.json buộc trình duyệt hỏi lại file mới mỗi lần mở.
+const img = (id) => `./assets/images/cards/${id}.webp`;
 
 export const CARDS_DATA = [
   {

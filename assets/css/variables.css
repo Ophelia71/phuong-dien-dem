@@ -6,7 +6,7 @@
   --text-main: #f4efe6;
   --text-muted: #c8c2b8;
   --text-gold: #f6e7c1;
-  --font-display: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* font có sẵn của máy, không tải ngoài */
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
