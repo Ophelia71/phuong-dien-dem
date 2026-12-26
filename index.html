@@ -10,25 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/reset.css" />
   <link rel="stylesheet" href="./assets/css/variables.css" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=6" />
 </head>
 <body>
-  <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ): mặt trước tràn màn hình, cuộn xuống là mặt sau -->
+  <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ): UI nguyên trang tràn ngang, tranh là lớp riêng chồng lên chỗ trống -->
   <main id="card-view" class="card-view" hidden>
     <h1 id="card-title" class="visually-hidden"></h1>
 
-    <section class="card-face card-face--front">
-      <img id="img-front" decoding="async" fetchpriority="high" />
+    <section class="card-face">
+      <img id="img-ui" decoding="async" fetchpriority="high" />
+      <img id="img-art" class="card-art" decoding="async" fetchpriority="high" alt="" />
       <div class="face-fallback" aria-hidden="true">
         <span class="face-fallback-brand">Phường Diên Đêm</span>
-        <span class="face-fallback-title"></span>
-      </div>
-    </section>
-
-    <section class="card-face card-face--back">
-      <img id="img-back" decoding="async" />
-      <div class="face-fallback" aria-hidden="true">
-        <span class="face-fallback-brand">Truyền thuyết</span>
         <span class="face-fallback-title"></span>
       </div>
     </section>
@@ -51,6 +44,6 @@
     </main>
   </div>
 
-  <script type="module" src="./assets/js/app.js?v=5"></script>
+  <script type="module" src="./assets/js/app.js?v=6"></script>
 </body>
 </html>

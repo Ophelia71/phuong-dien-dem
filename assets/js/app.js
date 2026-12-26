@@ -1,4 +1,4 @@
-import { getCardFromUrl } from "./core/router.js?v=5";
+import { getCardFromUrl } from "./core/router.js?v=6";
 
 const $ = (id) => document.getElementById(id);
 const card = getCardFromUrl();
@@ -15,8 +15,10 @@ if (!card) {
   document.title = `${card.code} · ${card.title} • Phường Diên Đêm`;
 
   $("card-title").textContent = `${card.code} · ${card.title}`;
-  setFace($("img-front"), card.frontImage, `Mặt trước lá bài ${card.title}`);
-  setFace($("img-back"), card.backImage, `Mặt sau lá bài ${card.title}: ${card.story}`);
+  setFace($("img-ui"), card.uiImage, `Lá bài ${card.title}: ${card.story}`);
+  // Lớp tranh: thiếu ảnh thì chỉ ẩn lớp này, UI vẫn hiện.
+  $("img-art").addEventListener("error", (e) => (e.target.hidden = true), { once: true });
+  $("img-art").src = card.artImage;
   document.querySelectorAll(".face-fallback-title").forEach((el) => (el.textContent = card.title));
 
   document.querySelector(".page-shell").hidden = true;

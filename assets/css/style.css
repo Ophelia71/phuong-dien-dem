@@ -68,6 +68,14 @@ body {
   -webkit-user-drag: none;
 }
 
+/* Tranh (cùng kích thước với UI, nền trong suốt) chồng khít lên UI */
+.card-face .card-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Khung dự phòng khi chưa có ảnh */
 .face-fallback {
   display: none;
@@ -83,7 +91,7 @@ body {
   border-radius: 10px;
   background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent-color) 35%, transparent), transparent 70%);
 }
-.card-face.is-missing img { display: none; }
+.card-face.is-missing img { display: none !important; }
 .card-face.is-missing .face-fallback { display: flex; }
 .face-fallback-brand {
   font-size: clamp(0.7rem, 2.8vw, 0.85rem);

@@ -5,12 +5,14 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
 
 ## Sửa nội dung (chỉ cần 2 chỗ)
 
-1. **Ảnh**: bỏ vào `assets/images/cards/`, đặt tên `01-front.webp`, `01-back.webp` … `12-back.webp`.
+1. **Ảnh**: mỗi lá 2 file trong `assets/images/cards/`, cùng kích thước:
+   - `NN-ui.webp`: UI nguyên trang (trang 1 của PDF), không cắt.
+   - `NN-art.webp`: tranh trên nền trong suốt (trang 2 của PDF), tự chồng khít vào chỗ trống của UI.
    Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
-   Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` (5 → 6…) để điện thoại tải ảnh mới.
+   Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` để điện thoại tải ảnh mới.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`, đường dẫn ảnh).
 
-Ảnh hiển thị tràn chiều ngang, mặt trước ở trên, cuộn xuống là mặt sau; chiều cao ảnh tùy ý.
+UI hiển thị tràn chiều ngang, cuộn dọc để xem hết; chiều cao ảnh tùy ý.
 
 ## Chạy thử trên máy
 
