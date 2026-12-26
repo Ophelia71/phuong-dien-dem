@@ -18,7 +18,7 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
    Thay ảnh cũ bằng ảnh mới cùng tên: tăng `IMG_VERSION` trong `cards.data.js` để điện thoại tải bản mới.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`).
 
-Web dùng webp thay vì PDF: mỗi lá khoảng 1 MB thay vì 5–17 MB, hiện sau khoảng 1 giây thay vì 10–20 giây trên 4G.
+Web dùng webp thay vì PDF: mỗi lá khoảng 1 MB thay vì 5–17 MB (đo cùng một mạng: lá 06 tải 5,5 giây thay vì 16 giây).
 
 ## Chạy thử trên máy
 
