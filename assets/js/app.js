@@ -5,34 +5,26 @@ const card = getCardFromUrl();
 
 if (!card) {
   // Thiếu hoặc sai ?id=: chỉ hiện lời nhắc, không tự nhảy sang lá khác.
+  document.querySelector(".page-shell").hidden = false;
   $("notice").hidden = false;
 } else {
   const root = document.documentElement.style;
   root.setProperty("--accent-color", card.themeColor);
   root.setProperty("--bg-bottom", card.bgGradientEnd);
-  document.querySelector('meta[name="theme-color"]').content = card.bgGradientEnd;
+  document.querySelector('meta[name="theme-color"]').content = "#070b1e";
   document.title = `${card.code} · ${card.title} • Phường Diên Đêm`;
 
-  $("card-code").textContent = card.code;
-  $("card-title").textContent = card.title;
-
+  $("card-title").textContent = `${card.code} · ${card.title}`;
   setFace($("img-front"), card.frontImage, `Mặt trước lá bài ${card.title}`);
   setFace($("img-back"), card.backImage, `Mặt sau lá bài ${card.title}: ${card.story}`);
   document.querySelectorAll(".face-fallback-title").forEach((el) => (el.textContent = card.title));
 
-  const flipCard = $("flip-card");
-  const flipBtn = $("flip-btn");
-  let flipped = false;
-  const toggle = () => {
-    flipped = !flipped;
-    flipCard.classList.toggle("is-flipped", flipped);
-    flipBtn.setAttribute("aria-pressed", flipped);
-    flipBtn.querySelector(".flip-btn-label").textContent = flipped ? "Xem mặt trước" : "Lật xem truyền thuyết";
-  };
-  flipCard.addEventListener("click", toggle);
-  flipBtn.addEventListener("click", toggle);
-
+  document.querySelector(".page-shell").hidden = true;
   $("card-view").hidden = false;
+
+  // Ẩn gợi ý "Lướt xuống" khi người dùng đã cuộn.
+  const hint = $("scroll-hint");
+  addEventListener("scroll", () => hint.classList.toggle("is-hidden", scrollY > 40), { passive: true });
 }
 
 // Ảnh chưa có thì hiện khung dự phòng theo theme, thay vì icon ảnh vỡ.

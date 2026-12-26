@@ -9,7 +9,7 @@ Thiếu hoặc sai `id` thì trang hiện lời nhắc chạm điện thoại v�
    Chưa có ảnh thì trang hiện khung dự phòng theo màu lá bài.
 2. **Dữ liệu**: sửa `assets/js/data/cards.data.js` (mã số, tên, `themeColor`, `bgGradientEnd`, đường dẫn ảnh).
 
-Nếu ảnh mới không cùng cỡ 1115×2225 px, đổi `--card-aspect` và `--card-ratio` trong `assets/css/variables.css`.
+Ảnh hiển thị tràn chiều ngang, mặt trước ở trên, cuộn xuống là mặt sau; chiều cao ảnh tùy ý.
 
 ## Chạy thử trên máy
 
@@ -33,8 +33,8 @@ Ghi link `https://<tên-miền>/?id=NN` vào chip NFC tương ứng (dạng bả
 ```text
 index.html                     khung giao diện chung
 assets/css/variables.css       màu, tỷ lệ thẻ, safe-area
-assets/css/style.css           bố cục, thẻ lật 3D, responsive
-assets/js/app.js               đổ dữ liệu 1 lá + sự kiện lật
+assets/css/style.css           bố cục, responsive
+assets/js/app.js               đổ dữ liệu 1 lá
 assets/js/core/router.js       đọc và kiểm tra ?id=
 assets/js/data/cards.data.js   dữ liệu 12 lá bài
 ```

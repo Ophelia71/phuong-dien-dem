@@ -13,46 +13,37 @@
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <div class="corner corner--left" aria-hidden="true"></div>
-    <div class="corner corner--right" aria-hidden="true"></div>
+  <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ): mặt trước tràn màn hình, cuộn xuống là mặt sau -->
+  <main id="card-view" class="card-view" hidden>
+    <h1 id="card-title" class="visually-hidden"></h1>
 
-    <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ) -->
-    <main id="card-view" class="card-view" hidden>
-      <header class="card-header">
-        <span id="card-code" class="card-code"></span>
-        <h1 id="card-title" class="card-title"></h1>
-      </header>
-
-      <div class="card-stage">
-        <div id="flip-card" class="flip-card">
-          <div class="flip-card-inner">
-            <div class="card-face card-face--front">
-              <img id="img-front" decoding="async" />
-              <div class="face-fallback" aria-hidden="true">
-                <span class="face-fallback-brand">Phường Diên Đêm</span>
-                <span class="face-fallback-title"></span>
-              </div>
-            </div>
-            <div class="card-face card-face--back">
-              <img id="img-back" decoding="async" />
-              <div class="face-fallback" aria-hidden="true">
-                <span class="face-fallback-brand">Truyền thuyết</span>
-                <span class="face-fallback-title"></span>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="card-face card-face--front">
+      <img id="img-front" decoding="async" fetchpriority="high" />
+      <div class="face-fallback" aria-hidden="true">
+        <span class="face-fallback-brand">Phường Diên Đêm</span>
+        <span class="face-fallback-title"></span>
       </div>
+    </section>
 
-      <button id="flip-btn" class="flip-btn" type="button" aria-pressed="false">
-        <span aria-hidden="true">⟲</span>
-        <span class="flip-btn-label">Lật xem truyền thuyết</span>
-      </button>
-    </main>
+    <section class="card-face card-face--back">
+      <img id="img-back" decoding="async" />
+      <div class="face-fallback" aria-hidden="true">
+        <span class="face-fallback-brand">Truyền thuyết</span>
+        <span class="face-fallback-title"></span>
+      </div>
+    </section>
 
+    <div id="scroll-hint" class="scroll-hint" aria-hidden="true">
+      <span>Lướt xuống</span>
+      <span class="scroll-hint-arrow">⌄</span>
+    </div>
+  </main>
+
+  <div class="page-shell">
     <!-- Thông báo khi thiếu hoặc sai ?id= -->
     <main id="notice" class="notice" hidden>
+      <div class="corner corner--left" aria-hidden="true"></div>
+      <div class="corner corner--right" aria-hidden="true"></div>
       <p class="notice-brand">Phường Diên Đêm</p>
       <div class="notice-sigil" aria-hidden="true">✦</div>
       <h1 class="notice-title">Chạm để mở tác phẩm</h1>
