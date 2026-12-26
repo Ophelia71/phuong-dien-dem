@@ -10,16 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/reset.css" />
   <link rel="stylesheet" href="./assets/css/variables.css" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=9" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=10" />
 </head>
 <body>
-  <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ): UI nguyên trang tràn ngang, tranh là lớp riêng chồng lên chỗ trống -->
+  <!-- Giao diện 1 lá bài (hiện khi ?id= hợp lệ): các trang PDF thiết kế xếp dọc, giữ nguyên như trình xem PDF -->
   <main id="card-view" class="card-view" hidden>
     <h1 id="card-title" class="visually-hidden"></h1>
 
     <section class="card-face">
-      <img id="img-ui" decoding="async" fetchpriority="high" />
-      <img id="img-art" class="card-art" decoding="async" fetchpriority="high" alt="" />
+      <div id="card-pages" class="card-pages"></div>
       <div class="face-fallback" aria-hidden="true">
         <span class="face-fallback-brand">Phường Diên Đêm</span>
         <span class="face-fallback-title"></span>
@@ -44,6 +43,6 @@
     </main>
   </div>
 
-  <script type="module" src="./assets/js/app.js?v=9"></script>
+  <script type="module" src="./assets/js/app.js?v=10"></script>
 </body>
 </html>
