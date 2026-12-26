@@ -9,7 +9,7 @@ export const CARDS_DATA = [
   {
     id: "01",
     code: "NO. 01",
-    title: "TIẾNG PHÔNG",
+    title: "TIẾNG PHÔNG TRONG ĐÊM",
     themeColor: "#e62e3d",
     bgGradientEnd: "#380710",
     frontImage: img("01", "front"),
